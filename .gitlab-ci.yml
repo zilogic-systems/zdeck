@@ -1,0 +1,44 @@
+image: debian:bullseye-slim
+
+stages:
+  - build
+  - test
+  - upload
+
+build-job:
+  stage: build
+  script:
+    - apt update  
+    - apt-get install make binutils -y
+    - apt-get install ruby gem --no-install-recommends -y 
+    - gem install fpm
+    - make deb
+  artifacts:
+    name: zdeck_package
+    paths:
+      - "zdeck*.deb"
+
+test-job:
+  stage: test
+  script:
+    - apt update && apt-get install make binutils -y
+    - apt-get install -y ./zdeck_0.2.0_all.deb
+    - zdeck-init lightning
+    - make
+  artifacts:
+    name: zdeck_slide
+    paths:
+      - "slides.html"
+
+upload-job:
+  stage: upload
+  script:
+  - apt update
+  - apt-get install -y python3-pip
+  - pip install zdeb-utils
+  - export VERSION=$(cat version.txt)
+  - zdeb-utils -a upload -k "$ENGG_PKG_REGISTRY_KEY" -r engg/packages -p zdeck -v $VERSION -f ./zdeck*.deb
+  only:
+   - tags
+
+

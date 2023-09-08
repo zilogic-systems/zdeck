@@ -3,7 +3,7 @@ image: debian:bullseye-slim
 stages:
   - build
   - test
-  - upload
+  - publish
 
 build-job:
   stage: build
@@ -21,7 +21,7 @@ build-job:
 test-job:
   stage: test
   script:
-    - apt update && apt-get install make binutils -y
+    - apt update
     - apt-get install -y ./zdeck_0.2.0_all.deb
     - zdeck-init lightning
     - make
@@ -31,7 +31,7 @@ test-job:
       - "slides.html"
 
 upload-job:
-  stage: upload
+  stage: publish
   script:
   - apt update
   - apt-get install -y python3-pip

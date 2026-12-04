@@ -1,3 +1,7 @@
+## 0.4.0
+
+  * Improve CI build. 
+
 ## 0.3.0
 
   * Migrate to Python 3

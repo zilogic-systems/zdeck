@@ -29,6 +29,7 @@ deb: clean-deb install
 		-a noarch			\
 		-d asciidoc			\
 		-d dia				\
+		-d inkscape 			\
 		--description "$(description)"	\
 		--maintainer code@zilogic.com	\
 		.

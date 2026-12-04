@@ -3,10 +3,13 @@
 ZDECK_DIA_EXPORT_WIDTH ?= 1024
 XWIDTH = $(ZDECK_DIA_EXPORT_WIDTH)
 
-%.png: png_log_tmp := $(shell mktemp)
-%.png: %.dia
-	dia --filter=png-libart --size=$(XWIDTH) --export=$@ $< 2> $(png_log_tmp)
-	@trap "rm -f $(png_log_tmp)" EXIT; if grep Error $(png_log_tmp); then rm -f $@; exit 1; else exit 0; fi
+%.svg: svg_log_tmp := $(shell mktemp)
+%.svg: %.dia
+	dia --filter=svg --export=$@ $< 2> $(svg_log_tmp)
+	@trap "rm -f $(svg_log_tmp)" EXIT; if grep Error $(svg_log_tmp); then rm -f $@; exit 1; else exit 0; fi
+
+%.png: %.svg
+	inkscape --export-background=white $(and $(EXPORT_WIDTH),--export-width=$(EXPORT_WIDTH)) --export-area-drawing --export-filename=$@ $<
 
 %.html: %.asciidoc
 	asciidoc -a zdeckclass=$(ZDECK_CLASS) -a data-uri -f $(ZDECK_HOME)/stylesheets/$(ZDECK_CLASS).conf $<

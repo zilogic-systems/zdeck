@@ -1,4 +1,4 @@
-version = 0.3.0
+VERSION ?= `cat ./VERSION`
 description = Generate beautiful slides from asciidoc files
 
 all: deb
@@ -23,15 +23,17 @@ clean-deb:
 
 deb: install-dir = build/usr
 deb: clean-deb install
-	fpm -s dir -t deb -n zdeck		\
-		-v $(version)			\
-		-C build			\
-		-a noarch			\
-		-d asciidoc			\
-		-d dia				\
-		-d inkscape 			\
-		--description "$(description)"	\
-		--maintainer code@zilogic.com	\
+	fpm -s dir -t deb -n zdeck          \
+		-v $(VERSION)			        \
+		-C build                        \
+		-a noarch                       \
+		-d make                         \
+		-d source-highlight			    \
+		-d asciidoc                     \
+		-d dia                          \
+		-d inkscape						\
+		--description "$(description)"  \
+		--maintainer code@zilogic.com   \
 		.
 
 clean:
